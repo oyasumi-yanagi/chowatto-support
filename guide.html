@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使い方ガイド｜ちょあっと</title>
+<meta name="description" content="ちょあっとの使い方。単語の登録からウィジェットの置き方、覚えたチェックまで。">
+<style>
+:root{--coral:#ff7a66;--teal:#1f8a8a;--bg:#fffaf4;--ink:#33302c;--muted:#7a7268;--card:#fff;--green:#3aa655;--pale:#e6f4ea}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+main{max-width:720px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:26px;margin:0 0 6px}.catch{color:var(--teal);font-weight:700}
+.step{background:var(--card);border:1px solid #f0e4d8;border-radius:20px;padding:24px;margin:20px 0}
+.step h2{font-size:19px;margin:0 0 8px}.num{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;width:28px;height:28px;line-height:28px;text-align:center;font-size:15px;margin-right:8px}
+.phone{max-width:300px;margin:16px auto;background:#fff;border:1px solid #eee0d2;border-radius:28px;padding:18px;box-shadow:0 8px 24px rgba(51,48,44,.08)}
+.progress{height:8px;background:#f0e4d8;border-radius:99px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;width:30%;background:var(--teal)}
+.wcard{border:1px solid #f0e4d8;border-radius:14px;padding:10px 14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.wcard .kr{font-weight:700}.wcard .ja{color:var(--muted);font-size:14px}
+.check{width:24px;height:24px;border:2px solid #d8cfc4;border-radius:50%;flex:none}
+.check.done{background:var(--green);border-color:var(--green);color:#fff;text-align:center;line-height:22px;font-size:14px}
+.wcard.done{background:var(--pale)}
+.widget{background:linear-gradient(160deg,#fff,#fff4ec);border:1px solid #f0e4d8;border-radius:22px;padding:16px;max-width:320px;margin:16px auto}
+.widget .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.count{font-weight:700;font-variant-numeric:tabular-nums}
+.next{background:var(--coral);color:#fff;border-radius:999px;padding:2px 18px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;padding:7px 4px;border-bottom:1px solid #f6ead d}
+.row:last-child{border-bottom:none}
+.muted{color:var(--muted);font-size:14px}
+nav{text-align:center;margin:24px 0}nav a{color:var(--teal);font-weight:700;text-decoration:none;margin:0 10px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
+</style>
+</head>
+<body>
+<main>
+  <h1>使い方ガイド</h1>
+  <p class="catch">ちょあっと見るたび、韓国語が好きになる。</p>
+
+  <section class="step">
+    <h2><span class="num">1</span>単語を登録する</h2>
+    <p>アプリを開いて、覚えたい韓国語と日本語訳を登録します。「追加して次へ」で続けて登録できます。最初からサンプル単語が10個入っているので、すぐに試せます。</p>
+    <div class="phone">
+      <div class="muted">3 / 10 覚えた</div>
+      <div class="progress"><i></i></div>
+      <div class="wcard done"><span><span class="kr">안녕하세요</span> <span class="ja">こんにちは</span></span><span class="check done">✓</span></div>
+      <div class="wcard"><span><span class="kr">감사합니다</span> <span class="ja">ありがとうございます</span></span><span class="check"></span></div>
+      <div class="wcard"><span><span class="kr">좋아해요</span> <span class="ja">好きです</span></span><span class="check"></span></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">2</span>ウィジェットを置く</h2>
+    <p>ホーム画面を長押しして「＋」から「ちょあっと」を選びます。大は3〜7語、中は1〜3語、小は1語を表示します。ロック画面にも置けます。</p>
+    <div class="widget">
+      <div class="top"><span class="count">3 / 10</span><span class="next">→</span></div>
+      <div class="row"><span><b>항상</b>　いつも</span><span class="check"></span></div>
+      <div class="row"><span><b>괜찮아요</b>　大丈夫です</span><span class="check"></span></div>
+      <div class="row"><span><b>정말</b>　本当に</span><span class="check"></span></div>
+      <div class="row"><span><b>사랑</b>　愛</span><span class="check"></span></div>
+      <div class="row"><span><b>행복</b>　幸せ</span><span class="check"></span></div>
+    </div>
+    <p class="muted">左上の数字は「覚えた単語数 / 登録単語数」です。</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">3</span>覚えたら○をタップ</h2>
+    <p>覚えた単語の○をタップすると、緑の✓に変わってループから外れます。間違えたら✓をもう一度タップで戻せます。表示中の全部にチェックがつくと、自動で次の単語に進みます。</p>
+    <p>まだ覚えていない単語は、上の→ボタンで次のセットへ進めます。その単語はループに残るので、また出てきます。</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">4</span>全部覚えたら</h2>
+    <p>全部チェックされると「全部覚えたよ！」と表示されます。🔁ボタンでチェックをリセットして、もう一度最初から回せます。</p>
+  </section>
+
+  <section class="step">
+    <h2>設定</h2>
+    <p>表示個数、入れ替わりの頻度、モード（ノーマル／シャッフル）、テーマはアプリ内の設定で変えられます。ウィジェットを長押ししても変更できます。</p>
+  </section>
+
+  <nav><a href="index.html">トップ</a><a href="support.html">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav>
+  <footer>© oyasumi-yanagi</footer>
+</main>
+</body>
+</html>
