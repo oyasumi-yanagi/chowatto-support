@@ -10,8 +10,9 @@
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
 main{max-width:720px;margin:0 auto;padding:48px 20px 64px}
 h1{font-size:26px;margin:0 0 6px}.catch{color:var(--teal);font-weight:700}
-.step{background:var(--card);border:1px solid #f0e4d8;border-radius:20px;padding:24px;margin:20px 0}
-.step h2{font-size:19px;margin:0 0 8px}.num{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;width:28px;height:28px;line-height:28px;text-align:center;font-size:15px;margin-right:8px}
+.part{background:var(--card);border:1px solid #f0e4d8;border-radius:20px;padding:24px;margin:20px 0}
+.part>h2{font-size:20px;margin:0 0 12px;color:var(--teal)}
+.step h3{font-size:17px;margin:18px 0 6px}.num{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;width:26px;height:26px;line-height:26px;text-align:center;font-size:14px;margin-right:8px}
 .phone{max-width:300px;margin:16px auto;background:#fff;border:1px solid #eee0d2;border-radius:28px;padding:18px;box-shadow:0 8px 24px rgba(51,48,44,.08)}
 .progress{height:8px;background:#f0e4d8;border-radius:99px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;width:30%;background:var(--teal)}
 .wcard{border:1px solid #f0e4d8;border-radius:14px;padding:10px 14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
@@ -19,13 +20,16 @@ h1{font-size:26px;margin:0 0 6px}.catch{color:var(--teal);font-weight:700}
 .check{width:24px;height:24px;border:2px solid #d8cfc4;border-radius:50%;flex:none}
 .check.done{background:var(--green);border-color:var(--green);color:#fff;text-align:center;line-height:22px;font-size:14px}
 .wcard.done{background:var(--pale)}
-.widget{background:linear-gradient(160deg,#fff,#fff4ec);border:1px solid #f0e4d8;border-radius:22px;padding:16px;max-width:320px;margin:16px auto}
+.widget{background:linear-gradient(160deg,#fff,#fff4ec);border:1px solid #f0e4d8;border-radius:22px;padding:16px;margin:16px auto}
+.widget.large{max-width:320px}.widget.medium{max-width:320px}.widget.small{max-width:170px;text-align:center}
 .widget .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .count{font-weight:700;font-variant-numeric:tabular-nums}
 .next{background:var(--coral);color:#fff;border-radius:999px;padding:2px 18px;font-weight:700}
-.row{display:flex;justify-content:space-between;align-items:center;padding:7px 4px;border-bottom:1px solid #f6ead d}
-.row:last-child{border-bottom:none}
+.row{display:flex;justify-content:space-between;align-items:center;padding:7px 4px;border-bottom:1px solid #f6eadd}
+.row:last-child{border-bottom:none}.row.done{background:var(--pale);border-radius:8px}
 .muted{color:var(--muted);font-size:14px}
+.flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0;font-weight:700}
+.flow span{background:#e6f3f3;color:var(--teal);border-radius:999px;padding:8px 16px}.flow i{color:var(--coral);font-style:normal}
 nav{text-align:center;margin:24px 0}nav a{color:var(--teal);font-weight:700;text-decoration:none;margin:0 10px}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 </style>
@@ -35,77 +39,109 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
   <h1>使い方ガイド</h1>
   <p class="catch">ちょあっと見るたび、韓国語が好きになる。</p>
 
-  <section class="step">
-    <h2><span class="num">1</span>単語を登録する</h2>
-    <p>アプリを開いて、覚えたい韓国語と日本語訳を登録します。「追加して次へ」で続けて登録できます。最初からサンプル単語が10個入っているので、すぐに試せます。</p>
-    <div class="phone">
-      <div class="muted">3 / 10 覚えた</div>
-      <div class="progress"><i></i></div>
-      <div class="wcard done"><span><span class="kr">안녕하세요</span> <span class="ja">こんにちは</span></span><span class="check done">✓</span></div>
-      <div class="wcard"><span><span class="kr">감사합니다</span> <span class="ja">ありがとうございます</span></span><span class="check"></span></div>
-      <div class="wcard"><span><span class="kr">좋아해요</span> <span class="ja">好きです</span></span><span class="check"></span></div>
-    </div>
+  <section class="part">
+    <h2>1. 全体的な使い方</h2>
+    <div class="flow"><span>単語を登録</span><i>→</i><span>ウィジェットを追加</span><i>→</i><span>毎日ちょあっと見る</span></div>
+    <p>覚えたい韓国語をアプリに登録して、ホーム画面やロック画面にウィジェットを置くだけです。スマホを見るたびに単語と出会えて、覚えたらチェックをつけて進められます。</p>
   </section>
 
-  <section class="step">
-    <h2><span class="num">2</span>ウィジェットを置く</h2>
-    <p>ホーム画面を長押しして「＋」から「ちょあっと」を選びます。大は3〜7語、中は1〜3語、小は1語を表示します。ロック画面にも置けます。</p>
-    <div class="widget">
-      <div class="top"><span class="count">3 / 10</span><span class="next">→</span></div>
-      <div class="row"><span><b>항상</b>　いつも</span><span class="check"></span></div>
-      <div class="row"><span><b>괜찮아요</b>　大丈夫です</span><span class="check"></span></div>
-      <div class="row"><span><b>정말</b>　本当に</span><span class="check"></span></div>
-      <div class="row"><span><b>사랑</b>　愛</span><span class="check"></span></div>
-      <div class="row"><span><b>행복</b>　幸せ</span><span class="check"></span></div>
-    </div>
-    <p class="muted">左上の数字は「覚えた単語数 / 登録単語数」です。</p>
-  </section>
+  <section class="part">
+    <h2>2. アプリ内の使い方</h2>
 
-  <section class="step">
-    <h2><span class="num">3</span>覚えたら○をタップ</h2>
-    <p>覚えた単語の○をタップすると、緑の✓に変わってループから外れます。間違えたら✓をもう一度タップで戻せます。表示中の全部にチェックがつくと、自動で次の単語に進みます。</p>
-    <p>まだ覚えていない単語は、上の→ボタンで次のセットへ進めます。その単語はループに残るので、また出てきます。</p>
-  </section>
-
-  <section class="step">
-    <h2><span class="num">4</span>全部覚えたら</h2>
-    <p>全部チェックされると「全部覚えたよ！」と表示されます。🔁ボタンでチェックをリセットして、もう一度最初から回せます。</p>
-  </section>
-
-  <section class="step">
-    <h2>設定</h2>
-    <p>表示個数、入れ替わりの頻度、モード（ノーマル／シャッフル）、テーマはアプリ内の設定で変えられます。ウィジェットを長押ししても変更できます。</p>
-  </section>
-
-
-  <section class="step">
-    <h2>アプリ内の使い方</h2>
-    <h3>単語の追加</h3>
-    <p>一覧画面の下の操作バーにある追加ボタンをタップすると、下からシートが出ます。韓国語と日本語訳を入力して「追加」、続けて登録するときは「追加して次へ」を使います。</p>
-    <div class="phone">
-      <div class="muted">単語を追加</div>
-      <div class="wcard"><span><span class="kr">또 만나요</span></span></div>
-      <div class="wcard"><span><span class="ja">また会いましょう</span></span></div>
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <span style="flex:1;text-align:center;background:#e6f3f3;color:#1f8a8a;border-radius:999px;padding:8px;font-weight:700">追加して次へ</span>
-        <span style="flex:1;text-align:center;background:#ff7a66;color:#fff;border-radius:999px;padding:8px;font-weight:700">追加</span>
+    <div class="step">
+      <h3><span class="num">1</span>単語を登録する</h3>
+      <p>一覧画面の下の操作バーにある追加ボタンをタップすると、下からシートが出ます。韓国語と日本語訳を入力して「追加」、続けて登録するときは「追加して次へ」を使います。最初からサンプル単語が10個入っているので、すぐに試せます。</p>
+      <div class="phone">
+        <div class="muted">単語を追加</div>
+        <div class="wcard"><span class="kr">또 만나요</span></div>
+        <div class="wcard"><span class="ja">また会いましょう</span></div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <span style="flex:1;text-align:center;background:#e6f3f3;color:#1f8a8a;border-radius:999px;padding:8px;font-weight:700">追加して次へ</span>
+          <span style="flex:1;text-align:center;background:#ff7a66;color:#fff;border-radius:999px;padding:8px;font-weight:700">追加</span>
+        </div>
       </div>
     </div>
-    <h3>編集・削除</h3>
-    <p>一覧のカードをタップすると編集できます。左にスワイプすると削除でき、確認ダイアログが出ます。</p>
-    <h3>フィルタと検索</h3>
-    <p>下の操作バーで「すべて／まだ／覚えた」を切り替えられます。検索欄で単語を探すこともできます。</p>
-    <h3>チェックのリセット</h3>
-    <p>一覧の末尾にある「チェックをリセット」で、覚えたチェックを全部外して最初から回せます。</p>
-    <h3>設定</h3>
-    <p>設定は1画面で完結します。表示個数（大・中）はステッパー、入れ替わりの頻度はプリセット＋自由入力、モード（ノーマル／シャッフル）とテーマ（端末設定／ライト／ダーク）は切り替えボタンです。</p>
-    <div class="phone">
-      <div class="wcard"><span>表示個数（大）</span><span><b>− 5 ＋</b></span></div>
-      <div class="wcard"><span>頻度</span><span><b>6時間</b></span></div>
-      <div class="wcard"><span>モード</span><span><b>シャッフル</b></span></div>
-      <div class="wcard"><span>テーマ</span><span><b>端末設定</b></span></div>
+
+    <div class="step">
+      <h3><span class="num">2</span>一覧で管理する</h3>
+      <p>登録した単語はカードの一覧で見られます。上部の進捗バーで「何個覚えたか」が分かります。カード右の丸をタップすると、覚えたチェックをつけたり外したりできます。</p>
+      <div class="phone">
+        <div class="muted">3 / 10 覚えた</div>
+        <div class="progress"><i></i></div>
+        <div class="wcard done"><span><span class="kr">안녕하세요</span> <span class="ja">こんにちは</span></span><span class="check done">✓</span></div>
+        <div class="wcard"><span><span class="kr">감사합니다</span> <span class="ja">ありがとうございます</span></span><span class="check"></span></div>
+        <div class="wcard"><span><span class="kr">좋아해요</span> <span class="ja">好きです</span></span><span class="check"></span></div>
+      </div>
+      <p>カードをタップすると編集、左にスワイプすると削除できます（確認ダイアログが出ます）。下の操作バーで「すべて／まだ／覚えた」のフィルタと検索が使えます。一覧の末尾にある「チェックをリセット」で、覚えたチェックを全部外して最初から回せます。</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">3</span>設定</h3>
+      <p>設定は1画面で完結します。表示個数（大・中）はステッパー、入れ替わりの頻度はプリセット＋自由入力、モードとテーマは切り替えボタンです。</p>
+      <div class="phone">
+        <div class="wcard"><span>表示個数（大）</span><b>− 5 ＋</b></div>
+        <div class="wcard"><span>表示個数（中）</span><b>− 3 ＋</b></div>
+        <div class="wcard"><span>頻度</span><b>6時間</b></div>
+        <div class="wcard"><span>モード</span><b>シャッフル</b></div>
+        <div class="wcard"><span>テーマ</span><b>端末設定</b></div>
+      </div>
+      <p class="muted">モードは「ノーマル」（登録した古い順）と「シャッフル」（一巡するまで同じ単語を繰り返さない）の2つです。頻度は1時間〜72時間のプリセットと、30分以上の自由入力が選べます。</p>
     </div>
   </section>
+
+  <section class="part">
+    <h2>3. ウィジェットの使い方</h2>
+
+    <div class="step">
+      <h3>置き方</h3>
+      <p>ホーム画面を長押しして「＋」から「ちょあっと」を選び、大きさを決めます。ロック画面にも置けます。ウィジェットを長押しすると、表示個数・モード・頻度をそのウィジェットだけ変更できます。</p>
+    </div>
+
+    <div class="step">
+      <h3>大ウィジェット（3〜7語）</h3>
+      <div class="widget large">
+        <div class="top"><span class="count">3 / 10</span><span class="next">→</span></div>
+        <div class="row"><span><b>항상</b>　いつも</span><span class="check"></span></div>
+        <div class="row done"><span><b>괜찮아요</b>　大丈夫です</span><span class="check done">✓</span></div>
+        <div class="row"><span><b>정말</b>　本当に</span><span class="check"></span></div>
+        <div class="row"><span><b>사랑</b>　愛</span><span class="check"></span></div>
+        <div class="row"><span><b>행복</b>　幸せ</span><span class="check"></span></div>
+      </div>
+      <p>左上は「覚えた単語数 / 登録単語数」です。覚えた単語の○をタップすると薄緑＋緑の✓に変わり、ループから外れます。間違えたら✓をもう一度タップで戻せます。表示中の全部にチェックがつくと、自動で次のセットに進みます。</p>
+      <p>まだ覚えていない単語は、上の→ボタンで次のセットへ進めます。その単語はループに残るので、また出てきます。</p>
+    </div>
+
+    <div class="step">
+      <h3>中ウィジェット（1〜3語）</h3>
+      <div class="widget medium">
+        <div class="top"><span class="count">3 / 10</span><span class="next">→</span></div>
+        <div class="row"><span><b>응원</b>　応援</span><span class="check"></span></div>
+        <div class="row"><span><b>또 만나요</b>　また会いましょう</span><span class="check"></span></div>
+      </div>
+      <p>使い方は大と同じです。表示個数は設定で1〜3語に変えられます。</p>
+    </div>
+
+    <div class="step">
+      <h3>小ウィジェット（1語）</h3>
+      <div class="widget small">
+        <div><b style="font-size:20px">좋아해요</b></div>
+        <div class="muted">好きです</div>
+        <div style="margin-top:10px"><span class="check" style="display:inline-block"></span></div>
+      </div>
+      <p>小はチェック専用です。○をタップすると☑️に変わって、自動で次の単語に進みます。</p>
+    </div>
+
+    <div class="step">
+      <h3>ロック画面</h3>
+      <p>長方形は韓国語＋日本語訳、円形は韓国語だけを表示します。表示のみで、操作はできません。同じ形を2つ置くときは「ちょあっと」と「ちょあっと（2個目）」を1つずつ選ぶと、別の単語が表示されます。</p>
+    </div>
+
+    <div class="step">
+      <h3>全部覚えたら</h3>
+      <p>全部チェックされると「全部覚えたよ！」と表示されます。🔁ボタンでチェックをリセットして、もう一度最初から回せます。</p>
+    </div>
+  </section>
+
   <nav><a href="index.html">トップ</a><a href="support.html">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav>
   <footer>© oyasumi-yanagi</footer>
 </main>
